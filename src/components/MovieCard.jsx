@@ -1,4 +1,4 @@
-export default function MovieCard({ movie }) {
+export default function MovieCard({ movie, onClick }) {
   const formatDate = (dateStr) => {
     if (!dateStr) return "";
     const date = new Date(dateStr);
@@ -8,7 +8,7 @@ export default function MovieCard({ movie }) {
   const vote = movie.vote_average.toFixed(1).replace(".", ",");
 
   return (
-    <div className="movie-card">
+    <div className="movie-card" onClick={onClick} style={{ cursor: "pointer" }}>
       <div className="vote-circle">{vote}</div>
       <img
         src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
